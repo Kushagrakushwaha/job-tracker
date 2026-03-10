@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="section-title">Applications</h1>
+
+<input type="text" id="searchInput" placeholder="Search company or role..." class="search-box">
+
+<table>
+<tr>
+<th>Company</th>
+<th>Role</th>
+<th>Status</th>
+<th>Date</th>
+<th>Location</th>
+<th>Action</th>
+</tr>
+
+{% for app in apps %}
+<tr>
+<td>{{ app['company_name'] }}</td>
+<td>{{ app['role'] }}</td>
+
+<td>
+<span class="badge 
+{% if app['status'] == 'Applied' %}badge-applied
+{% elif app['status'] == 'Interview' %}badge-interview
+{% elif app['status'] == 'Offer' %}badge-offer
+{% else %}badge-rejected{% endif %}">
+{{ app['status'] }}
+</span>
+</td>
+
+<td>{{ app['applied_date'] }}</td>
+<td>{{ app['location'] }}</td>
+
+<td>
+<button onclick="openEditModal('{{ app['id'] }}','{{ app['company_name'] }}','{{ app['role'] }}','{{ app['status'] }}','{{ app['applied_date'] }}','{{ app['location'] }}')">Edit</button>
+<a href="/delete/{{ app['id'] }}" style="color:red;">Delete</a>
+</td>
+
+</tr>
+{% endfor %}
+</table>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal">
+<div class="modal-content">
+<h3>Edit Application</h3>
+
+<form id="editForm" method="post">
+
+<input type="hidden" id="editId">
+
+<label>Company</label>
+<input type="text" name="company" id="editCompany">
+
+<label>Role</label>
+<input type="text" name="role" id="editRole">
+
+<label>Status</label>
+<select name="status" id="editStatus">
+<option>Applied</option>
+<option>Interview</option>
+<option>Rejected</option>
+<option>Offer</option>
+</select>
+
+<label>Date</label>
+<input type="date" name="date" id="editDate">
+
+<label>Location</label>
+<input type="text" name="location" id="editLocation">
+
+<button type="submit">Update</button>
+
+</form>
+</div>
+</div>
+
+<script>
+function openEditModal(id, company, role, status, date, location){
+document.getElementById("editModal").style.display="block";
+
+document.getElementById("editCompany").value=company;
+document.getElementById("editRole").value=role;
+document.getElementById("editStatus").value=status;
+document.getElementById("editDate").value=date;
+document.getElementById("editLocation").value=location;
+
+document.getElementById("editForm").action="/update/"+id;
+}
+
+const searchInput = document.getElementById("searchInput");
+searchInput.addEventListener("keyup", function() {
+let filter = searchInput.value.toLowerCase();
+let rows = document.querySelectorAll("table tr");
+
+rows.forEach((row, index) => {
+if(index === 0) return;
+let text = row.textContent.toLowerCase();
+row.style.display = text.includes(filter) ? "" : "none";
+});
+});
+</script>
+
+{% endblock %}

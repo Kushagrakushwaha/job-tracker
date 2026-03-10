@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Job Tracker</title>
+
+<link rel="stylesheet" href="/static/styles.css">
+
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2 class="logo">💼 JobTracker</h2>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/applications">Applications</a>
+            <a href="/add">Add Application</a>
+        </nav>
+
+        <!-- Dark Mode Toggle -->
+        <button id="darkToggle" class="dark-toggle">🌙 Dark Mode</button>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+        <h3>Welcome Back 👋</h3>
+        <a href="/logout" style="float:right; color:#4f46e5;">Logout</a>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="content">
+            {% block content %}{% endblock %}
+        </div>
+        <footer class="footer">
+
+        <div class="footer-container">
+
+            <!-- LOGO + ABOUT -->
+            <div class="footer-section">
+                <h3 class="footer-logo">💼 JobTracker</h3>
+                <p>Smart Job Tracker helps students and professionals manage applications with analytics and insights.</p>
+            </div>
+
+            <!-- NEWSLETTER -->
+            <div class="footer-section">
+                <h4>Subscribe Newsletter</h4>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+
+            <!-- SOCIAL -->
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i data-lucide="linkedin"></i></a>
+                    <a href="#"><i data-lucide="github"></i></a>
+                    <a href="#"><i data-lucide="twitter"></i></a>
+                    <a href="#"><i data-lucide="instagram"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Smart Job Tracker. Built with ❤️
+        </div>
+
+    </footer>
+    </main>
+
+</div>
+
+<!-- GLOBAL SCRIPTS -->
+<script>
+
+lucide.createIcons();
+
+// Dark mode toggle
+const toggle = document.getElementById("darkToggle");
+
+toggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+});
+
+</script>
+<script>
+lucide.createIcons();
+
+const toggle = document.getElementById("darkToggle");
+
+// Load saved theme
+if (localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark-mode");
+}
+
+// Toggle theme
+toggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+        localStorage.setItem("theme", "dark");
+    } else {
+        localStorage.setItem("theme", "light");
+    }
+});
+</script>
+<script>
+lucide.createIcons();
+</script>
+</body>
+</html>

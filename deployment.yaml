@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jobtracker-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jobtracker
+  template:
+    metadata:
+      labels:
+        app: jobtracker
+    spec:
+      containers:
+      - name: jobtracker
+        image: kushaagraa/jobtracker:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 5000

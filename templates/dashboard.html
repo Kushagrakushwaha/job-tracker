@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="section-title">Dashboard</h1>
+<body class="auth-bg"></body>
+<div class="cards-grid">
+
+    <div class="card">
+        <h4>Total Applications</h4>
+        <h2>{{ total }}</h2>
+    </div>
+
+    <div class="card">
+        <h4>Interviews Scheduled</h4>
+        <h2>0</h2>
+    </div>
+
+    <div class="card">
+        <h4>Offers Received</h4>
+        <h2>0</h2>
+    </div>
+
+</div>
+
+<h2 class="section-title">User Testimonials</h2>
+
+<div class="testimonial-grid">
+
+    <div class="testimonial">
+        <p>"Amazing way to stay organized during job search. Very intuitive and simple."</p>
+        <strong>— Rahul Sharma</strong>
+    </div>
+
+    <div class="testimonial">
+        <p>"Clean UI and easy tracking helped me manage multiple applications easily."</p>
+        <strong>— Priya Mehta</strong>
+    </div>
+
+    <div class="testimonial">
+        <p>"This dashboard helped me monitor interview progress without confusion."</p>
+        <strong>— Arjun Patel</strong>
+    </div>
+
+</div>
+
+{% endblock %}

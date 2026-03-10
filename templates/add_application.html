@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="section-title">Add Application</h1>
+
+<div class="form-container">
+
+    <form method="post" class="form">
+
+        <label>Company Name</label>
+        <input type="text" name="company" required>
+
+        <label>Role</label>
+        <input type="text" name="role" required>
+
+        <label>Status</label>
+        <select name="status">
+            <option>Applied</option>
+            <option>Interview</option>
+            <option>Rejected</option>
+            <option>Offer</option>
+        </select>
+
+        <label>Date</label>
+        <input type="date" name="date">
+
+        <label>Location</label>
+        <input type="text" name="location">
+
+        <button type="submit">Save Application</button>
+
+    </form>
+
+</div>
+
+{% endblock %}
